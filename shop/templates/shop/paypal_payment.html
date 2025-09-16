@@ -1,0 +1,7 @@
+{% for product in products %}
+  <div>
+    <h3>{{ product.name }}</h3>
+    <p>Price: ${{ product.price }}</p>
+    <a href="{% url 'create_paypal_payment' product.id %}">Pay with PayPal</a>
+  </div>
+{% endfor %}

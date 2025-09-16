@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Success</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 40px 60px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 450px;
+    }
+
+    h2 {
+        color: #4CAF50;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 16px;
+        color: #555555;
+        margin-bottom: 30px;
+    }
+
+    a {
+        display: inline-block;
+        background-color: #4CAF50;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+    a:hover {
+        background-color: #45a049;
+    }
+
+    /* Optional: Add a checkmark icon */
+    .checkmark {
+        font-size: 50px;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="checkmark">✅</div>
+    <h2>Payment Successful</h2>
+    <p>Order ID: {{ order.id }}</p>
+    <a href="{% url 'razorpay_receipt' order.id %}">Download Razorpay Receipt</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Success</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 40px 50px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+    }
+
+    .checkmark {
+        font-size: 60px;
+        color: #0070ba; /* PayPal blue */
+        margin-bottom: 20px;
+        animation: bounce 0.6s ease;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(-15px);}
+        60% {transform: translateY(-8px);}
+    }
+
+    h2 {
+        color: #0070ba;
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 16px;
+        color: #555555;
+        margin-bottom: 25px;
+    }
+
+    a {
+        display: inline-block;
+        background-color: #0070ba;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    a:hover {
+        background-color: #005ea6;
+        transform: scale(1.05);
+    }
+
+    /* Optional: subtle confetti animation background */
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: url('https://i.ibb.co/1f2QXkZ/confetti.png') repeat top center;
+        opacity: 0.1;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="checkmark">✅</div>
+    <h2>Payment Successful</h2>
+    <p>Order ID: {{ order.id }}</p>
+    <a href="{% url 'paypal_receipt' order.id %}">Download PDF Receipt</a>
+</div>
+</body>
+</html>
